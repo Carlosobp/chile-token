@@ -1,872 +1,269 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHILE ($CHL) | La Meme Coin Más Picante del Blockchain</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#0f0909',
-                        ember: '#1a0b0b',
-                        chili: '#e63946',
-                        habanero: '#ff6b00',
-                        scoville: '#ffb703',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Fondo animado y efectos de brillo cálido */
-        body {
-            background-color: #0f0909;
-            color: #fdf2f2;
-            overflow-x: hidden;
-        }
-
-        .hero-glow {
-            background: radial-gradient(circle at 50% 25%, rgba(230, 57, 70, 0.25) 0%, rgba(255, 107, 0, 0.12) 35%, rgba(15, 9, 9, 0) 70%);
-        }
-
-        .glass-card {
-            background: rgba(26, 11, 11, 0.65);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 107, 0, 0.18);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .glass-card:hover {
-            border-color: rgba(255, 183, 3, 0.45);
-            box-shadow: 0 12px 32px -10px rgba(230, 57, 70, 0.3);
-            transform: translateY(-4px);
-        }
-
-        .text-fire-gradient {
-            background: linear-gradient(135deg, #ffb703 0%, #ff6b00 45%, #e63946 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .btn-fire {
-            background: linear-gradient(135deg, #e63946 0%, #ff6b00 100%);
-            box-shadow: 0 0 24px rgba(230, 57, 70, 0.45);
-            transition: all 0.25s ease;
-        }
-
-        .btn-fire:hover {
-            box-shadow: 0 0 36px rgba(255, 107, 0, 0.7);
-            transform: translateY(-2px) scale(1.02);
-        }
-
-        /* Animación flotante para el chile principal */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(-6deg); }
-            50% { transform: translateY(-16px) rotate(2deg); }
-        }
-        .animate-float {
-            animation: float 4.5s ease-in-out infinite;
-        }
-
-        /* Animación de pulso para la llama */
-        @keyframes pulse-heat {
-            0%, 100% { opacity: 0.75; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
-        }
-        .animate-heat {
-            animation: pulse-heat 3s ease-in-out infinite;
-        }
-
-        /* Toast notification */
-        #toast {
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta_title">CHILE ($CHL) — Meme Coin del Fruto Picante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #09090b; color: #fafafa; }
+  </style>
 </head>
-<body class="antialiased selection:bg-chili selection:text-white">
+<body class="antialiased selection:bg-red-500/30 selection:text-red-200">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-black text-xl tracking-tight flex items-center gap-2">
+        <span>🌶️</span>
+        <span>CHILE <span class="text-red-500">$CHL</span></span>
+      </a>
 
-    <!-- ==================== NAVBAR ==================== -->
-    <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-orange-500/15">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Logo -->
-            <a href="#inicio" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-chili via-habanero to-scoville flex items-center justify-center shadow-lg shadow-chili/30 group-hover:rotate-12 transition-transform">
-                    <span class="text-xl sm:text-2xl leading-none" aria-hidden="true">🌶️</span>
-                </div>
-                <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">
-                    CHILE <span class="text-scoville">($CHL)</span>
-                </span>
-            </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+        <a href="#scoville" class="hover:text-white" data-i18n="nav_scoville">Scoville</a>
+        <a href="#nfts" class="hover:text-white" data-i18n="nav_nfts">NFTs</a>
+        <a href="#tokenomics" class="hover:text-white" data-i18n="nav_tokenomics">Tokenomics</a>
+        <a href="#roadmap" class="hover:text-white" data-i18n="nav_roadmap">Roadmap</a>
+      </nav>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-300">
-                <a href="#inicio" data-i18n="nav.home" class="hover:text-scoville transition-colors">Inicio</a>
-                <a href="#sobre" data-i18n="nav.about" class="hover:text-scoville transition-colors">¿Por qué Chile?</a>
-                <a href="#tokenomics" data-i18n="nav.tokenomics" class="hover:text-scoville transition-colors">Tokenomics</a>
-                <a href="#roadmap" data-i18n="nav.roadmap" class="hover:text-scoville transition-colors">Scoville Roadmap</a>
-                <a href="#comprar" data-i18n="nav.buy" class="hover:text-scoville transition-colors">Cómo Comprar</a>
-            </nav>
-
-            <!-- Language Switcher + CTA Button + Mobile Toggle -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <!-- Scalable Language Pill (Desktop) -->
-                <div class="hidden sm:flex items-center bg-black/50 border border-orange-500/25 rounded-full p-1" role="group" aria-label="Selector de idioma">
-                    <button onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-habanero/30 text-scoville border border-habanero/60">
-                        ES
-                    </button>
-                    <button onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all text-neutral-400 hover:text-white border border-transparent">
-                        EN
-                    </button>
-                </div>
-
-                <a href="#comprar" data-i18n="nav.cta" class="btn-fire px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold text-white whitespace-nowrap">
-                    Comprar $CHL 🔥
-                </a>
-                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-ember border-b border-orange-500/20 px-4 pt-2 pb-4 space-y-2 text-sm font-medium">
-            <a href="#inicio" data-i18n="nav.home" class="block py-2 text-neutral-200 hover:text-scoville">Inicio</a>
-            <a href="#sobre" data-i18n="nav.about" class="block py-2 text-neutral-200 hover:text-scoville">¿Por qué Chile?</a>
-            <a href="#tokenomics" data-i18n="nav.tokenomics_mobile" class="block py-2 text-neutral-200 hover:text-scoville">Tokenomics (Suministro Fijo)</a>
-            <a href="#roadmap" data-i18n="nav.roadmap" class="block py-2 text-neutral-200 hover:text-scoville">Scoville Roadmap</a>
-            <a href="#comprar" data-i18n="nav.buy" class="block py-2 text-neutral-200 hover:text-scoville">Cómo Comprar</a>
-            
-            <!-- Mobile Language Switcher -->
-            <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between">
-                <span data-i18n="nav.language" class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Idioma</span>
-                <div class="flex items-center bg-black/50 border border-orange-500/25 rounded-full p-1">
-                    <button onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all bg-habanero/30 text-scoville border border-habanero/60">
-                        🇪🇸 ES
-                    </button>
-                    <button onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all text-neutral-400 hover:text-white border border-transparent">
-                        🇺🇸 EN
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="inicio" class="relative pt-28 sm:pt-36 pb-20 sm:pb-28 hero-glow">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                
-                <!-- Hero Copy -->
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chili/15 border border-chili/30 text-scoville text-xs sm:text-sm font-semibold mb-6">
-                        <span class="w-2 h-2 rounded-full bg-habanero animate-ping"></span>
-                        <span data-i18n="hero.badge">Suministro Fijo • 100% Puro Picante • Cero Inflación</span>
-                    </div>
-
-                    <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-6" data-i18n-html="hero.title">
-                        La Meme Coin <br>
-                        <span class="text-fire-gradient">Más Picante</span> del Blockchain
-                    </h1>
-
-                    <p class="text-neutral-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed" data-i18n-html="hero.subtitle">
-                        Conoce a <strong class="text-white">CHILE ($CHL)</strong>: un token ardiente inspirado en el legendario fruto del chile (jalapeño, habanero y cayena). Con un <strong class="text-scoville">suministro fijo e inmutable</strong> para que nadie pueda diluir el sabor.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#comprar" data-i18n="hero.cta_primary" class="btn-fire w-full sm:w-auto px-8 py-4 rounded-full font-bold text-white text-base flex items-center justify-center gap-2">
-                            Únete a la Comunidad 🌶️
-                        </a>
-                        <a href="#tokenomics" data-i18n="hero.cta_secondary" class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-neutral-100 bg-white/5 hover:bg-white/10 border border-white/15 transition-all text-base flex items-center justify-center gap-2">
-                            Ver Tokenomics
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Hero Graphic + Interactive Scoville Meter -->
-                <div class="lg:col-span-5 flex flex-col items-center">
-                    <div class="relative w-56 h-56 sm:w-72 sm:h-72 flex items-center justify-center mb-6">
-                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-chili/30 via-habanero/25 to-scoville/20 blur-3xl animate-heat"></div>
-                        <!-- Custom Stylized SVG Chili Mascot / Icon -->
-                        <svg class="relative w-44 h-44 sm:w-56 sm:h-56 animate-float drop-shadow-[0_20px_35px_rgba(230,57,70,0.45)]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de un chile picante rojo">
-                            <!-- Tallo verde -->
-                            <path d="M128 45C134 26 149 18 158 22C152 30 144 37 140 50C136 56 125 53 128 45Z" fill="#2d6a4f"/>
-                            <path d="M120 48C128 41 142 42 146 52C140 57 126 58 119 54L120 48Z" fill="#40916c"/>
-                            <!-- Cuerpo del chile -->
-                            <path d="M132 52C146 62 150 96 131 128C108 166 56 184 36 168C29 162 32 152 44 147C70 137 96 112 104 82C109 64 118 46 132 52Z" fill="url(#chiliGrad)"/>
-                            <!-- Brillo -->
-                            <path d="M122 72C125 90 116 115 96 136C80 152 62 159 50 160" stroke="url(#shineGrad)" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
-                            <!-- Chispas -->
-                            <circle cx="52" cy="88" r="4" fill="#ffb703"/>
-                            <circle cx="72" cy="58" r="3" fill="#ff6b00"/>
-                            <circle cx="158" cy="118" r="4.5" fill="#ffb703"/>
-                            <defs>
-                                <linearGradient id="chiliGrad" x1="145" y1="50" x2="35" y2="170" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#ffb703"/>
-                                    <stop offset="0.3" stop-color="#ff6b00"/>
-                                    <stop offset="0.75" stop-color="#e63946"/>
-                                    <stop offset="1" stop-color="#9b111e"/>
-                                </linearGradient>
-                                <linearGradient id="shineGrad" x1="122" y1="72" x2="50" y2="160" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#ffffff"/>
-                                    <stop offset="1" stop-color="#ffb703" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-
-                    <!-- Interactive Scoville Heat Meter Widget -->
-                    <div class="glass-card w-full max-w-sm rounded-2xl p-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <span data-i18n="scoville.title" class="text-xs font-bold uppercase tracking-wider text-neutral-400">Medidor Nivel Scoville</span>
-                            <span id="scoville-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-habanero/20 text-scoville">150,000 SHU</span>
-                        </div>
-                        
-                        <div class="w-full h-3 bg-black/50 rounded-full overflow-hidden mb-3 border border-white/10">
-                            <div id="scoville-bar" class="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-green-500 via-scoville to-chili" style="width: 68%;"></div>
-                        </div>
-
-                        <p id="scoville-desc" class="text-sm text-neutral-200 font-medium mb-4">
-                            🔥 Nivel Habanero: ¡El fuego perfecto para prender tu portafolio!
-                        </p>
-
-                        <div class="grid grid-cols-4 gap-2">
-                            <button onclick="setScoville(0)" data-i18n="scoville.btn_0" class="scoville-btn text-xs font-semibold py-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">Suave</button>
-                            <button onclick="setScoville(1)" data-i18n="scoville.btn_1" class="scoville-btn text-xs font-semibold py-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">Jalapeño</button>
-                            <button onclick="setScoville(2)" data-i18n="scoville.btn_2" class="scoville-btn text-xs font-semibold py-2 rounded-lg bg-habanero/25 border border-habanero text-scoville transition-colors">Habanero</button>
-                            <button onclick="setScoville(3)" data-i18n="scoville.btn_3" class="scoville-btn text-xs font-semibold py-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">Reaper</button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SOBRE EL TOKEN ==================== -->
-    <section id="sobre" class="py-20 sm:py-28 border-t border-white/5 bg-ember/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass-card rounded-2xl p-7">
-                    <div class="text-4xl mb-4">🔥</div>
-                    <h3 data-i18n="about.card1_title" class="font-display font-bold text-xl text-white mb-2">Puro Sabor, Cero Humo</h3>
-                    <p data-i18n="about.card1_desc" class="text-neutral-400 text-sm leading-relaxed">
-                        Sin promesas vacías ni nombres genéricos de perros o ranas. Aquí manda la capsaicina pura en formato de meme coin.
-                    </p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-7">
-                    <div class="text-4xl mb-4">🔒</div>
-                    <h3 data-i18n="about.card2_title" class="font-display font-bold text-xl text-white mb-2">Escasez Garantizada</h3>
-                    <p data-i18n="about.card2_desc" class="text-neutral-400 text-sm leading-relaxed">
-                        A diferencia de las monedas fiduciarias que se imprimen sin freno, el suministro de $CHL está sellado para siempre.
-                    </p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-7">
-                    <div class="text-4xl mb-4">⚡</div>
-                    <h3 data-i18n="about.card3_title" class="font-display font-bold text-xl text-white mb-2">Impulsada por la Comunidad</h3>
-                    <p data-i18n="about.card3_desc" class="text-neutral-400 text-sm leading-relaxed">
-                        Una comunidad unida por el humor, los memes picantes y el espíritu audaz de quienes aguantan el nivel Carolina Reaper.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== TOKENOMICS (SUMINISTRO FIJO) ==================== -->
-    <section id="tokenomics" class="py-20 sm:py-28 border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span data-i18n="tokenomics.eyebrow" class="text-scoville font-bold text-sm uppercase tracking-widest">Tokenomics Transparentes</span>
-                <h2 class="font-display font-bold text-3xl sm:text-5xl mt-3 mb-4" data-i18n-html="tokenomics.title">
-                    Suministro <span class="text-fire-gradient">Fijo e Inmutable</span>
-                </h2>
-                <p data-i18n="tokenomics.subtitle" class="text-neutral-300 text-base sm:text-lg">
-                    No habrá emisiones futuras ni inflación sorpresa. El número total de monedas está fijado desde el primer bloque.
-                </p>
-            </div>
-
-            <!-- Main Stats Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <p data-i18n="tokenomics.stat1_label" class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Suministro Total Fijo</p>
-                    <p class="font-display font-bold text-3xl text-scoville">1,000,000,000</p>
-                    <p data-i18n="tokenomics.stat1_sub" class="text-xs text-neutral-400 mt-1">$CHL (Máximo absoluto)</p>
-                </div>
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <p data-i18n="tokenomics.stat2_label" class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Inflación / Minting</p>
-                    <p class="font-display font-bold text-3xl text-white">0%</p>
-                    <p data-i18n="tokenomics.stat2_sub" class="text-xs text-neutral-400 mt-1">Imposible crear más tokens</p>
-                </div>
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <p data-i18n="tokenomics.stat3_label" class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Impuesto Compra / Venta</p>
-                    <p class="font-display font-bold text-3xl text-habanero">0% / 0%</p>
-                    <p data-i18n="tokenomics.stat3_sub" class="text-xs text-neutral-400 mt-1">Sin comisiones ocultas</p>
-                </div>
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <p data-i18n="tokenomics.stat4_label" class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Estándar</p>
-                    <p class="font-display font-bold text-3xl text-chili">ERC-20</p>
-                    <p data-i18n="tokenomics.stat4_sub" class="text-xs text-neutral-400 mt-1">Compatible con Web3</p>
-                </div>
-            </div>
-
-            <!-- Distribution Bars + Contract Copy Box -->
-            <div class="grid lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-5">
-                    <h3 data-i18n="tokenomics.dist_title" class="font-display font-bold text-xl text-white mb-2">Distribución del Suministro</h3>
-                    
-                    <div>
-                        <div class="flex justify-between text-sm mb-1.5">
-                            <span data-i18n="tokenomics.dist_1" class="font-semibold text-neutral-200">Liquidez (Bloqueada)</span>
-                            <span class="font-bold text-scoville">50% (500M $CHL)</span>
-                        </div>
-                        <div class="w-full h-3 rounded-full bg-black/50 overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-chili to-habanero rounded-full" style="width: 50%"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-sm mb-1.5">
-                            <span data-i18n="tokenomics.dist_2" class="font-semibold text-neutral-200">Comunidad & Airdrops</span>
-                            <span class="font-bold text-scoville">25% (250M $CHL)</span>
-                        </div>
-                        <div class="w-full h-3 rounded-full bg-black/50 overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-habanero to-scoville rounded-full" style="width: 25%"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-sm mb-1.5">
-                            <span data-i18n="tokenomics.dist_3" class="font-semibold text-neutral-200">Desarrollo & Ecosistema</span>
-                            <span class="font-bold text-scoville">15% (150M $CHL)</span>
-                        </div>
-                        <div class="w-full h-3 rounded-full bg-black/50 overflow-hidden">
-                            <div class="h-full bg-chili rounded-full" style="width: 15%"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-sm mb-1.5">
-                            <span data-i18n="tokenomics.dist_4" class="font-semibold text-neutral-200">Quema Picante (Deflación)</span>
-                            <span class="font-bold text-scoville">10% (100M $CHL)</span>
-                        </div>
-                        <div class="w-full h-3 rounded-full bg-black/50 overflow-hidden">
-                            <div class="h-full bg-amber-400 rounded-full" style="width: 10%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Copy Contract Address Box -->
-                <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full">
-                    <div>
-                        <span data-i18n="contract.badge" class="inline-block px-3 py-1 rounded-full bg-scoville/15 text-scoville text-xs font-bold mb-4">
-                            Contrato Inteligente
-                        </span>
-                        <h3 data-i18n="contract.title" class="font-display font-bold text-2xl text-white mb-3">
-                            Dirección Oficial de $CHL
-                        </h3>
-                        <p data-i18n="contract.desc" class="text-sm text-neutral-400 mb-6">
-                            Verifica siempre el contrato oficial antes de realizar cualquier intercambio. Próximamente disponible tras el lanzamiento en Mainnet.
-                        </p>
-                    </div>
-
-                    <div class="bg-black/60 border border-orange-500/25 rounded-xl p-4 flex items-center justify-between gap-3">
-                        <code id="contract-address" data-i18n="contract.placeholder" class="text-xs sm:text-sm text-scoville font-mono truncate">
-                            0x0000...próximamente_en_Mainnet
-                        </code>
-                        <button onclick="copyContract()" data-i18n="contract.copy_btn" class="shrink-0 px-3.5 py-2 rounded-lg bg-chili hover:bg-habanero text-white text-xs font-bold transition-colors">
-                            Copiar
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ROADMAP (ESCALA SCOVILLE) ==================== -->
-    <section id="roadmap" class="py-20 sm:py-28 border-t border-white/5 bg-ember/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span data-i18n="roadmap.eyebrow" class="text-habanero font-bold text-sm uppercase tracking-widest">Hoja de Ruta</span>
-                <h2 class="font-display font-bold text-3xl sm:text-5xl mt-3 mb-4" data-i18n-html="roadmap.title">
-                    La Escala <span class="text-fire-gradient">Scoville</span>
-                </h2>
-                <p data-i18n="roadmap.subtitle" class="text-neutral-300 text-base sm:text-lg">
-                    Subimos la temperatura paso a paso. Cada fase eleva el picor y la presencia de $CHL.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Fase 1 -->
-                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
-                    <div data-i18n="roadmap.p1_tag" class="text-xs font-bold text-green-400 uppercase tracking-wider mb-2">Fase 1 • 0 - 500 SHU</div>
-                    <h3 data-i18n="roadmap.p1_title" class="font-display font-bold text-xl text-white mb-4">🫑 Pimiento Dulce</h3>
-                    <ul class="space-y-2.5 text-sm text-neutral-300">
-                        <li class="flex items-start gap-2"><span class="text-scoville">✓</span> <span data-i18n="roadmap.p1_i1">Creación del sitio web oficial</span></li>
-                        <li class="flex items-start gap-2"><span class="text-scoville">✓</span> <span data-i18n="roadmap.p1_i2">Definición de suministro fijo (1B)</span></li>
-                        <li class="flex items-start gap-2"><span class="text-scoville">✓</span> <span data-i18n="roadmap.p1_i3">Apertura de comunidad en X y Telegram</span></li>
-                    </ul>
-                </div>
-
-                <!-- Fase 2 -->
-                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
-                    <div data-i18n="roadmap.p2_tag" class="text-xs font-bold text-yellow-400 uppercase tracking-wider mb-2">Fase 2 • 5,000 SHU</div>
-                    <h3 data-i18n="roadmap.p2_title" class="font-display font-bold text-xl text-white mb-4">🌶️ Jalapeño</h3>
-                    <ul class="space-y-2.5 text-sm text-neutral-300">
-                        <li class="flex items-start gap-2"><span class="text-habanero">•</span> <span data-i18n="roadmap.p2_i1">Despliegue en Mainnet</span></li>
-                        <li class="flex items-start gap-2"><span class="text-habanero">•</span> <span data-i18n="roadmap.p2_i2">Primera campaña de memes virales</span></li>
-                        <li class="flex items-start gap-2"><span class="text-habanero">•</span> <span data-i18n="roadmap.p2_i3">Airdrops para primeros holders</span></li>
-                    </ul>
-                </div>
-
-                <!-- Fase 3 -->
-                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
-                    <div data-i18n="roadmap.p3_tag" class="text-xs font-bold text-habanero uppercase tracking-wider mb-2">Fase 3 • 350,000 SHU</div>
-                    <h3 data-i18n="roadmap.p3_title" class="font-display font-bold text-xl text-white mb-4">🔥 Habanero</h3>
-                    <ul class="space-y-2.5 text-sm text-neutral-300">
-                        <li class="flex items-start gap-2"><span class="text-chili">•</span> <span data-i18n="roadmap.p3_i1">Listados en CoinGecko y CoinMarketCap</span></li>
-                        <li class="flex items-start gap-2"><span class="text-chili">•</span> <span data-i18n="roadmap.p3_i2">Primera quema masiva programada</span></li>
-                        <li class="flex items-start gap-2"><span class="text-chili">•</span> <span data-i18n="roadmap.p3_i3">Alianzas con creadores de contenido</span></li>
-                    </ul>
-                </div>
-
-                <!-- Fase 4 -->
-                <div class="glass-card rounded-2xl p-6 relative overflow-hidden border-chili/40">
-                    <div data-i18n="roadmap.p4_tag" class="text-xs font-bold text-chili uppercase tracking-wider mb-2">Fase 4 • 2,200,000 SHU</div>
-                    <h3 data-i18n="roadmap.p4_title" class="font-display font-bold text-xl text-white mb-4">🌋 Carolina Reaper</h3>
-                    <ul class="space-y-2.5 text-sm text-neutral-300">
-                        <li class="flex items-start gap-2"><span class="text-scoville">•</span> <span data-i18n="roadmap.p4_i1">Listados en exchanges centralizados (CEX)</span></li>
-                        <li class="flex items-start gap-2"><span class="text-scoville">•</span> <span data-i18n="roadmap.p4_i2">Merchandising oficial picante</span></li>
-                        <li class="flex items-start gap-2"><span class="text-scoville">•</span> <span data-i18n="roadmap.p4_i3">Dominación global de la cultura meme</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== CÓMO COMPRAR ==================== -->
-    <section id="comprar" class="py-20 sm:py-28 border-t border-white/5">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-14">
-                <span data-i18n="buy.eyebrow" class="text-scoville font-bold text-sm uppercase tracking-widest">Guía Rápida</span>
-                <h2 class="font-display font-bold text-3xl sm:text-5xl mt-3 mb-4" data-i18n-html="buy.title">
-                    Cómo Comprar <span class="text-fire-gradient">$CHL</span>
-                </h2>
-                <p data-i18n="buy.subtitle" class="text-neutral-300 text-base sm:text-lg">
-                    Consigue tu dosis de picante en solo tres pasos sencillos.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass-card rounded-2xl p-7 text-center">
-                    <div class="w-12 h-12 rounded-full bg-chili/20 border border-chili/40 text-scoville font-display font-bold text-xl flex items-center justify-center mx-auto mb-5">1</div>
-                    <h3 data-i18n="buy.s1_title" class="font-display font-bold text-lg text-white mb-2">Crea tu Billetera</h3>
-                    <p data-i18n="buy.s1_desc" class="text-sm text-neutral-400">
-                        Descarga MetaMask o Rabby en tu navegador o teléfono y guarda tu frase semilla en un lugar seguro.
-                    </p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-7 text-center">
-                    <div class="w-12 h-12 rounded-full bg-habanero/20 border border-habanero/40 text-scoville font-display font-bold text-xl flex items-center justify-center mx-auto mb-5">2</div>
-                    <h3 data-i18n="buy.s2_title" class="font-display font-bold text-lg text-white mb-2">Consigue ETH</h3>
-                    <p data-i18n="buy.s2_desc" class="text-sm text-neutral-400">
-                        Transfiere ETH a tu billetera desde tu exchange favorito o cómpralo directamente dentro de la app.
-                    </p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-7 text-center">
-                    <div class="w-12 h-12 rounded-full bg-scoville/20 border border-scoville/40 text-scoville font-display font-bold text-xl flex items-center justify-center mx-auto mb-5">3</div>
-                    <h3 data-i18n="buy.s3_title" class="font-display font-bold text-lg text-white mb-2">Cambia por $CHL</h3>
-                    <p data-i18n="buy.s3_desc" class="text-sm text-neutral-400">
-                        Conecta tu billetera a Uniswap, pega la dirección oficial de $CHL y realiza el swap sin impuestos adicionales.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-orange-500/15 bg-black/50 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-            <div class="flex items-center gap-2 mb-5">
-                <span class="text-2xl">🌶️</span>
-                <span class="font-display font-bold text-xl text-white">CHILE <span class="text-scoville">($CHL)</span></span>
-            </div>
-
-            <div class="flex items-center gap-4 mb-6">
-                <a href="#" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-200 transition-colors">X (Twitter)</a>
-                <a href="#" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-200 transition-colors">Telegram</a>
-                <a href="#" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-200 transition-colors">Discord</a>
-            </div>
-
-            <p data-i18n-html="footer.disclaimer" class="text-xs text-neutral-500 max-w-2xl leading-relaxed">
-                <strong>Aviso legal:</strong> $CHL es una meme coin creada exclusivamente para el entretenimiento de la comunidad. No tiene valor intrínseco ni expectativa de retorno financiero. Las criptomonedas meme son altamente volátiles; actúa siempre bajo tu propio criterio.
-            </p>
-            <p data-i18n="footer.rights" class="text-xs text-neutral-600 mt-4">
-                © 2026 Chile ($CHL). Todos los derechos reservados.
-            </p>
-        </div>
-    </footer>
-
-    <!-- Toast de notificación -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-4 bg-ember border border-scoville/60 text-white px-5 py-3 rounded-full shadow-2xl text-sm font-semibold flex items-center gap-2">
-        <span>🌶️</span> <span data-i18n="toast.copied">¡Dirección copiada al portapapeles!</span>
+      <div class="flex items-center gap-2">
+        <button id="lang-es" type="button" class="px-2.5 py-1 rounded text-xs font-bold bg-red-600 text-white">ES</button>
+        <button id="lang-en" type="button" class="px-2.5 py-1 rounded text-xs font-bold bg-zinc-800 text-zinc-300 hover:bg-zinc-700">EN</button>
+        <button id="menu-btn" type="button" class="md:hidden ml-2 px-2.5 py-1 rounded border border-zinc-700 text-xs">☰</button>
+      </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT ==================== -->
-    <script>
-        /**
-         * Diccionario central de traducciones.
-         * Para añadir un nuevo idioma (ej. francés 'fr' o portugués 'pt'),
-         * simplemente agrega una nueva clave con la misma estructura.
-         */
-        const translations = {
-            es: {
-                meta_title: 'CHILE ($CHL) | La Meme Coin Más Picante del Blockchain',
-                nav: {
-                    home: 'Inicio',
-                    about: '¿Por qué Chile?',
-                    tokenomics: 'Tokenomics',
-                    tokenomics_mobile: 'Tokenomics (Suministro Fijo)',
-                    roadmap: 'Scoville Roadmap',
-                    buy: 'Cómo Comprar',
-                    cta: 'Comprar $CHL 🔥',
-                    language: 'Idioma'
-                },
-                hero: {
-                    badge: 'Suministro Fijo • 100% Puro Picante • Cero Inflación',
-                    title: 'La Meme Coin <br><span class="text-fire-gradient">Más Picante</span> del Blockchain',
-                    subtitle: 'Conoce a <strong class="text-white">CHILE ($CHL)</strong>: un token ardiente inspirado en el legendario fruto del chile (jalapeño, habanero y cayena). Con un <strong class="text-scoville">suministro fijo e inmutable</strong> para que nadie pueda diluir el sabor.',
-                    cta_primary: 'Únete a la Comunidad 🌶️',
-                    cta_secondary: 'Ver Tokenomics'
-                },
-                scoville: {
-                    title: 'Medidor Nivel Scoville',
-                    btn_0: 'Suave',
-                    btn_1: 'Jalapeño',
-                    btn_2: 'Habanero',
-                    btn_3: 'Reaper',
-                    levels: [
-                        { badge: '500 SHU', width: '18%', desc: '🫑 Nivel Suave: Apenas un toque de sabor para calentar motores.' },
-                        { badge: '8,000 SHU', width: '38%', desc: '🌶️ Nivel Jalapeño: Empieza el cosquilleo y los primeros memes.' },
-                        { badge: '150,000 SHU', width: '68%', desc: '🔥 Nivel Habanero: ¡El fuego perfecto para prender tu portafolio!' },
-                        { badge: '2,200,000 SHU', width: '100%', desc: '🌋 Nivel Carolina Reaper: ¡Solo para verdaderos titanes del picante!' }
-                    ]
-                },
-                about: {
-                    card1_title: 'Puro Sabor, Cero Humo',
-                    card1_desc: 'Sin promesas vacías ni nombres genéricos de perros o ranas. Aquí manda la capsaicina pura en formato de meme coin.',
-                    card2_title: 'Escasez Garantizada',
-                    card2_desc: 'A diferencia de las monedas fiduciarias que se imprimen sin freno, el suministro de $CHL está sellado para siempre.',
-                    card3_title: 'Impulsada por la Comunidad',
-                    card3_desc: 'Una comunidad unida por el humor, los memes picantes y el espíritu audaz de quienes aguantan el nivel Carolina Reaper.'
-                },
-                tokenomics: {
-                    eyebrow: 'Tokenomics Transparentes',
-                    title: 'Suministro <span class="text-fire-gradient">Fijo e Inmutable</span>',
-                    subtitle: 'No habrá emisiones futuras ni inflación sorpresa. El número total de monedas está fijado desde el primer bloque.',
-                    stat1_label: 'Suministro Total Fijo',
-                    stat1_sub: '$CHL (Máximo absoluto)',
-                    stat2_label: 'Inflación / Minting',
-                    stat2_sub: 'Imposible crear más tokens',
-                    stat3_label: 'Impuesto Compra / Venta',
-                    stat3_sub: 'Sin comisiones ocultas',
-                    stat4_label: 'Estándar',
-                    stat4_sub: 'Compatible con Web3',
-                    dist_title: 'Distribución del Suministro',
-                    dist_1: 'Liquidez (Bloqueada)',
-                    dist_2: 'Comunidad & Airdrops',
-                    dist_3: 'Desarrollo & Ecosistema',
-                    dist_4: 'Quema Picante (Deflación)'
-                },
-                contract: {
-                    badge: 'Contrato Inteligente',
-                    title: 'Dirección Oficial de $CHL',
-                    desc: 'Verifica siempre el contrato oficial antes de realizar cualquier intercambio. Próximamente disponible tras el lanzamiento en Mainnet.',
-                    placeholder: '0x0000...próximamente_en_Mainnet',
-                    copy_btn: 'Copiar'
-                },
-                roadmap: {
-                    eyebrow: 'Hoja de Ruta',
-                    title: 'La Escala <span class="text-fire-gradient">Scoville</span>',
-                    subtitle: 'Subimos la temperatura paso a paso. Cada fase eleva el picor y la presencia de $CHL.',
-                    p1_tag: 'Fase 1 • 0 - 500 SHU',
-                    p1_title: '🫑 Pimiento Dulce',
-                    p1_i1: 'Creación del sitio web oficial',
-                    p1_i2: 'Definición de suministro fijo (1B)',
-                    p1_i3: 'Apertura de comunidad en X y Telegram',
-                    p2_tag: 'Fase 2 • 5,000 SHU',
-                    p2_title: '🌶️ Jalapeño',
-                    p2_i1: 'Despliegue en Mainnet',
-                    p2_i2: 'Primera campaña de memes virales',
-                    p2_i3: 'Airdrops para primeros holders',
-                    p3_tag: 'Fase 3 • 350,000 SHU',
-                    p3_title: '🔥 Habanero',
-                    p3_i1: 'Listados en CoinGecko y CoinMarketCap',
-                    p3_i2: 'Primera quema masiva programada',
-                    p3_i3: 'Alianzas con creadores de contenido',
-                    p4_tag: 'Fase 4 • 2,200,000 SHU',
-                    p4_title: '🌋 Carolina Reaper',
-                    p4_i1: 'Listados en exchanges centralizados (CEX)',
-                    p4_i2: 'Merchandising oficial picante',
-                    p4_i3: 'Dominación global de la cultura meme'
-                },
-                buy: {
-                    eyebrow: 'Guía Rápida',
-                    title: 'Cómo Comprar <span class="text-fire-gradient">$CHL</span>',
-                    subtitle: 'Consigue tu dosis de picante en solo tres pasos sencillos.',
-                    s1_title: 'Crea tu Billetera',
-                    s1_desc: 'Descarga MetaMask o Rabby en tu navegador o teléfono y guarda tu frase semilla en un lugar seguro.',
-                    s2_title: 'Consigue ETH',
-                    s2_desc: 'Transfiere ETH a tu billetera desde tu exchange favorito o cómpralo directamente dentro de la app.',
-                    s3_title: 'Cambia por $CHL',
-                    s3_desc: 'Conecta tu billetera a Uniswap, pega la dirección oficial de $CHL y realiza el swap sin impuestos adicionales.'
-                },
-                footer: {
-                    disclaimer: '<strong>Aviso legal:</strong> $CHL es una meme coin creada exclusivamente para el entretenimiento de la comunidad. No tiene valor intrínseco ni expectativa de retorno financiero. Las criptomonedas meme son altamente volátiles; actúa siempre bajo tu propio criterio.',
-                    rights: '© 2026 Chile ($CHL). Todos los derechos reservados.'
-                },
-                toast: {
-                    copied: '¡Dirección copiada al portapapeles!'
-                }
-            },
-            en: {
-                meta_title: 'CHILE ($CHL) | The Spiciest Meme Coin on the Blockchain',
-                nav: {
-                    home: 'Home',
-                    about: 'Why Chile?',
-                    tokenomics: 'Tokenomics',
-                    tokenomics_mobile: 'Tokenomics (Fixed Supply)',
-                    roadmap: 'Scoville Roadmap',
-                    buy: 'How to Buy',
-                    cta: 'Buy $CHL 🔥',
-                    language: 'Language'
-                },
-                hero: {
-                    badge: 'Fixed Supply • 100% Pure Heat • Zero Inflation',
-                    title: 'The <span class="text-fire-gradient">Spiciest</span> Meme Coin <br>on the Blockchain',
-                    subtitle: 'Meet <strong class="text-white">CHILE ($CHL)</strong>: a fiery token inspired by the legendary chili pepper fruit (jalapeño, habanero, and cayenne). Backed by a <strong class="text-scoville">fixed and immutable supply</strong> so no one can ever dilute the flavor.',
-                    cta_primary: 'Join the Community 🌶️',
-                    cta_secondary: 'View Tokenomics'
-                },
-                scoville: {
-                    title: 'Scoville Heat Meter',
-                    btn_0: 'Mild',
-                    btn_1: 'Jalapeño',
-                    btn_2: 'Habanero',
-                    btn_3: 'Reaper',
-                    levels: [
-                        { badge: '500 SHU', width: '18%', desc: '🫑 Mild Level: Just a hint of flavor to warm up the engines.' },
-                        { badge: '8,000 SHU', width: '38%', desc: '🌶️ Jalapeño Level: The tingle begins and the first memes roll in.' },
-                        { badge: '150,000 SHU', width: '68%', desc: '🔥 Habanero Level: The perfect fire to light up your portfolio!' },
-                        { badge: '2,200,000 SHU', width: '100%', desc: '🌋 Carolina Reaper Level: Only for true titans of spice!' }
-                    ]
-                },
-                about: {
-                    card1_title: 'Pure Flavor, Zero Fluff',
-                    card1_desc: 'No empty promises or generic dog and frog names. Here, pure capsaicin rules in meme coin form.',
-                    card2_title: 'Guaranteed Scarcity',
-                    card2_desc: 'Unlike fiat currencies printed endlessly, the $CHL supply is sealed forever.',
-                    card3_title: 'Community Driven',
-                    card3_desc: 'A community united by humor, spicy memes, and the bold spirit of those who can handle Carolina Reaper heat.'
-                },
-                tokenomics: {
-                    eyebrow: 'Transparent Tokenomics',
-                    title: 'Fixed & <span class="text-fire-gradient">Immutable Supply</span>',
-                    subtitle: 'No future emissions and no surprise inflation. The total coin count is locked from block one.',
-                    stat1_label: 'Fixed Total Supply',
-                    stat1_sub: '$CHL (Hard cap)',
-                    stat2_label: 'Inflation / Minting',
-                    stat2_sub: 'Impossible to create more tokens',
-                    stat3_label: 'Buy / Sell Tax',
-                    stat3_sub: 'Zero hidden fees',
-                    stat4_label: 'Standard',
-                    stat4_sub: 'Web3 compatible',
-                    dist_title: 'Supply Distribution',
-                    dist_1: 'Liquidity (Locked)',
-                    dist_2: 'Community & Airdrops',
-                    dist_3: 'Development & Ecosystem',
-                    dist_4: 'Spicy Burn (Deflation)'
-                },
-                contract: {
-                    badge: 'Smart Contract',
-                    title: 'Official $CHL Address',
-                    desc: 'Always verify the official contract before making any swap. Coming soon after Mainnet launch.',
-                    placeholder: '0x0000...coming_soon_on_Mainnet',
-                    copy_btn: 'Copy'
-                },
-                roadmap: {
-                    eyebrow: 'Roadmap',
-                    title: 'The <span class="text-fire-gradient">Scoville</span> Scale',
-                    subtitle: 'We turn up the heat step by step. Every phase raises the spice and presence of $CHL.',
-                    p1_tag: 'Phase 1 • 0 - 500 SHU',
-                    p1_title: '🫑 Bell Pepper',
-                    p1_i1: 'Official website launch',
-                    p1_i2: 'Fixed supply locked (1B)',
-                    p1_i3: 'X and Telegram community opening',
-                    p2_tag: 'Phase 2 • 5,000 SHU',
-                    p2_title: '🌶️ Jalapeño',
-                    p2_i1: 'Mainnet deployment',
-                    p2_i2: 'First viral meme campaign',
-                    p2_i3: 'Airdrops for early holders',
-                    p3_tag: 'Phase 3 • 350,000 SHU',
-                    p3_title: '🔥 Habanero',
-                    p3_i1: 'CoinGecko & CoinMarketCap listings',
-                    p3_i2: 'First scheduled massive burn',
-                    p3_i3: 'Content creator partnerships',
-                    p4_tag: 'Phase 4 • 2,200,000 SHU',
-                    p4_title: '🌋 Carolina Reaper',
-                    p4_i1: 'Centralized exchange (CEX) listings',
-                    p4_i2: 'Official spicy merchandise',
-                    p4_i3: 'Global meme culture domination'
-                },
-                buy: {
-                    eyebrow: 'Quick Guide',
-                    title: 'How to Buy <span class="text-fire-gradient">$CHL</span>',
-                    subtitle: 'Get your dose of heat in just three simple steps.',
-                    s1_title: 'Create a Wallet',
-                    s1_desc: 'Download MetaMask or Rabby on your browser or phone and keep your seed phrase safe.',
-                    s2_title: 'Get ETH',
-                    s2_desc: 'Transfer ETH to your wallet from your favorite exchange or buy it directly inside the app.',
-                    s3_title: 'Swap for $CHL',
-                    s3_desc: 'Connect your wallet to Uniswap, paste the official $CHL address, and swap with zero extra taxes.'
-                },
-                footer: {
-                    disclaimer: '<strong>Disclaimer:</strong> $CHL is a meme coin created exclusively for community entertainment. It has no intrinsic value or expectation of financial return. Meme cryptocurrencies are highly volatile; always act at your own discretion.',
-                    rights: '© 2026 Chile ($CHL). All rights reserved.'
-                },
-                toast: {
-                    copied: 'Address copied to clipboard!'
-                }
-            }
-        };
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 px-6 py-4 space-y-3 text-sm bg-zinc-950">
+      <a href="#scoville" class="block text-zinc-300" data-i18n="nav_scoville">Scoville</a>
+      <a href="#nfts" class="block text-zinc-300" data-i18n="nav_nfts">NFTs</a>
+      <a href="#tokenomics" class="block text-zinc-300" data-i18n="nav_tokenomics">Tokenomics</a>
+      <a href="#roadmap" class="block text-zinc-300" data-i18n="nav_roadmap">Roadmap</a>
+    </div>
+  </header>
 
-        // Estado actual
-        let currentLang = 'es';
-        let currentScovilleIndex = 2;
+  <main id="top">
+    <!-- Hero -->
+    <section class="py-20 px-6 max-w-6xl mx-auto text-center">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-red-500/15 text-red-400 border border-red-500/30" data-i18n="hero_badge">
+        Suministro Fijo · 1,000,000,000 $CHL
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight mt-6" data-i18n-html="hero_title">
+        El Fuego <span class="text-red-500">CHILE</span> Llega a la Cadena
+      </h1>
+      <p class="text-zinc-400 text-lg mt-5 max-w-2xl mx-auto" data-i18n="hero_subtitle">
+        Meme coin inspirada en el fruto picante con oferta fija, cero inflación y una colección de 10 NFTs escalonados por unidades Scoville.
+      </p>
 
-        // Obtener valor anidado desde una ruta tipo "hero.title"
-        function getNestedValue(obj, path) {
-            return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
-        }
+      <!-- Contract Copy Box -->
+      <div class="mt-8 max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-2 p-2 rounded-2xl border border-zinc-800 bg-zinc-900/90">
+        <code id="contract-addr" class="flex-1 text-xs sm:text-sm text-amber-300 px-3 truncate">0x000000000000000000000000000000000000CHL0</code>
+        <button id="copy-btn" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-bold transition" data-i18n="copy_btn">
+          Copiar contrato
+        </button>
+      </div>
+    </section>
 
-        // Aplicar idioma a toda la página y guardar en localStorage
-        function setLanguage(lang) {
-            if (!translations[lang]) return;
-            currentLang = lang;
-            localStorage.setItem('chile_lang', lang);
+    <!-- Scoville Interactive Meter -->
+    <section id="scoville" class="py-14 px-6 max-w-4xl mx-auto">
+      <div class="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="text-2xl font-black" data-i18n="meter_title">Medidor Nivel Scoville</h2>
+          <span id="meter-value" class="text-amber-400 font-mono font-bold">50,000 SHU</span>
+        </div>
+        <input id="scoville-slider" type="range" min="0" max="9" value="6" class="w-full accent-red-500 cursor-pointer" />
+        <p id="meter-label" class="mt-4 text-zinc-300 font-semibold"></p>
+      </div>
+    </section>
 
-            const dict = translations[lang];
-            document.documentElement.lang = lang;
-            document.title = dict.meta_title;
+    <!-- 10 NFTs by Scoville Scale -->
+    <section id="nfts" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold" data-i18n="nft_badge">
+          Colección Scoville
+        </span>
+        <h2 class="text-3xl md:text-5xl font-black mt-2" data-i18n="nft_title">
+          10 NFTs por Escala Scoville
+        </h2>
+        <p class="text-zinc-400 mt-3 max-w-2xl mx-auto" data-i18n="nft_subtitle">
+          Ordenados de menor a mayor picor en unidades Scoville (SHU), del pimiento al Carolina Reaper.
+        </p>
+      </div>
+      <div id="nft-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+    </section>
 
-            // Actualizar elementos de texto plano (data-i18n)
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const value = getNestedValue(dict, el.getAttribute('data-i18n'));
-                if (value !== null) {
-                    el.textContent = value;
-                }
-            });
+    <!-- Tokenomics -->
+    <section id="tokenomics" class="py-20 px-6 max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-black text-center mb-10" data-i18n="tok_title">Tokenomics (Oferta Fija)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
+          <div class="text-xs text-zinc-400 uppercase" data-i18n="tok_supply_l">Supply Total</div>
+          <div class="text-2xl font-black text-amber-400 mt-2">1,000,000,000 $CHL</div>
+          <p class="text-sm text-zinc-400 mt-2" data-i18n="tok_supply_d">Sin emisión adicional ni inflación.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
+          <div class="text-xs text-zinc-400 uppercase" data-i18n="tok_liq_l">Liquidez & NFTs</div>
+          <div class="text-2xl font-black text-orange-400 mt-2">60% / 20%</div>
+          <p class="text-sm text-zinc-400 mt-2" data-i18n="tok_liq_d">Pools iniciales y recompensas de colección.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
+          <div class="text-xs text-zinc-400 uppercase" data-i18n="tok_tax_l">Impuestos</div>
+          <div class="text-2xl font-black text-emerald-400 mt-2">0% / 0%</div>
+          <p class="text-sm text-zinc-400 mt-2" data-i18n="tok_tax_d">Transferencias limpias sin fricción.</p>
+        </div>
+      </div>
+    </section>
 
-            // Actualizar elementos con HTML interno (data-i18n-html)
-            document.querySelectorAll('[data-i18n-html]').forEach(el => {
-                const value = getNestedValue(dict, el.getAttribute('data-i18n-html'));
-                if (value !== null) {
-                    el.innerHTML = value;
-                }
-            });
+    <!-- Roadmap -->
+    <section id="roadmap" class="py-20 px-6 max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-black text-center mb-10" data-i18n="road_title">Roadmap</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+          <div class="text-red-400 font-bold text-sm">Fase 1</div>
+          <p class="text-zinc-300 mt-2 text-sm" data-i18n="road_1">Lanzamiento de landing, contrato fijo y primeros drops de pimiento a jalapeño.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+          <div class="text-amber-400 font-bold text-sm">Fase 2</div>
+          <p class="text-zinc-300 mt-2 text-sm" data-i18n="road_2">Expansión a serrano, cayena, chiltepín y habanero con dinámicas de comunidad.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+          <div class="text-emerald-400 font-bold text-sm">Fase 3</div>
+          <p class="text-zinc-300 mt-2 text-sm" data-i18n="road_3">Cierre de serie con Ghost Pepper y Carolina Reaper más alianzas multi-idioma.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            // Actualizar estilo activo de los botones de idioma (desktop y móvil)
-            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-                const isActive = btn.getAttribute('data-lang-btn') === lang;
-                if (isActive) {
-                    btn.className = 'lang-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold transition-all bg-habanero/30 text-scoville border border-habanero/60';
-                } else {
-                    btn.className = 'lang-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold transition-all text-neutral-400 hover:text-white border border-transparent';
-                }
-            });
+  <footer class="border-t border-zinc-800 py-8 px-6 text-center text-xs text-zinc-500">
+    <span data-i18n="footer_txt">CHILE ($CHL) · Meme coin basada en el fruto picante.</span>
+  </footer>
 
-            // Refrescar el texto del nivel Scoville actual en el nuevo idioma
-            setScoville(currentScovilleIndex);
-        }
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold shadow-lg"></div>
 
-        // Menú móvil
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+  <!-- Si prefieres archivo externo, mueve este bloque a assets/js/app.js y enlázalo con <script src="./assets/js/app.js"></script> -->
+  <script>
+    const NFT_TIERS = [
+      { id: 1, shu: "0 SHU", pct: 5, color: "bg-emerald-400", border: "border-zinc-800", es: ["Pimiento morrón", "Cero ardor, base crujiente."], en: ["Bell Pepper", "Zero heat, crisp base."] },
+      { id: 2, shu: "~300 SHU", pct: 12, color: "bg-emerald-300", border: "border-zinc-800", es: ["Ají dulce", "Aroma suave y chispa mínima."], en: ["Sweet Ají", "Mild aroma and minimal spark."] },
+      { id: 3, shu: "~1,500 SHU", pct: 22, color: "bg-lime-300", border: "border-zinc-800", es: ["Poblano", "Calor discreto y cuerpo clásico."], en: ["Poblano", "Subtle warmth and classic body."] },
+      { id: 4, shu: "~5,000 SHU", pct: 34, color: "bg-lime-400", border: "border-zinc-800", es: ["Jalapeño", "El estándar equilibrado de la calle."], en: ["Jalapeño", "The balanced street standard."] },
+      { id: 5, shu: "~15,000 SHU", pct: 46, color: "bg-yellow-400", border: "border-zinc-800", es: ["Serrano", "Golpe fresco y más filoso."], en: ["Serrano", "Brighter, sharper kick."] },
+      { id: 6, shu: "~40,000 SHU", pct: 58, color: "bg-amber-400", border: "border-zinc-800", es: ["Cayena", "Fuego seco y persistente."], en: ["Cayenne", "Dry, lingering fire."] },
+      { id: 7, shu: "~75,000 SHU", pct: 70, color: "bg-amber-500", border: "border-zinc-800", es: ["Chiltepín", "Silvestre, pequeño y explosivo."], en: ["Chiltepin", "Wild, tiny, and explosive."] },
+      { id: 8, shu: "~250,000 SHU", pct: 82, color: "bg-orange-500", border: "border-orange-500/30", es: ["Habanero", "Frutal, intenso y sin tregua."], en: ["Habanero", "Fruity, intense, relentless."] },
+      { id: 9, shu: "~1,000,000 SHU", pct: 92, color: "bg-orange-600", border: "border-orange-500/50", es: ["Ghost Pepper", "Territorio extremo de la escala."], en: ["Ghost Pepper", "Extreme tier territory."] },
+      { id: 10, shu: "2,000,000+ SHU", pct: 100, color: "bg-red-500", border: "border-red-500/60", es: ["Carolina Reaper", "La corona máxima del picor."], en: ["Carolina Reaper", "The ultimate heat crown."] }
+    ];
 
-        // Niveles del Medidor Scoville (sensible al idioma)
-        function setScoville(index) {
-            currentScovilleIndex = index;
-            const level = translations[currentLang].scoville.levels[index];
-            document.getElementById('scoville-badge').textContent = level.badge;
-            document.getElementById('scoville-bar').style.width = level.width;
-            document.getElementById('scoville-desc').textContent = level.desc;
+    const translations = {
+      es: {
+        meta_title: "CHILE ($CHL) — Meme Coin del Fruto Picante",
+        nav_scoville: "Scoville", nav_nfts: "NFTs", nav_tokenomics: "Tokenomics", nav_roadmap: "Roadmap",
+        hero_badge: "Suministro Fijo · 1,000,000,000 $CHL",
+        hero_title: 'El Fuego <span class="text-red-500">CHILE</span> Llega a la Cadena',
+        hero_subtitle: "Meme coin inspirada en el fruto picante con oferta fija, cero inflación y una colección de 10 NFTs escalonados por unidades Scoville.",
+        copy_btn: "Copiar contrato", copied_toast: "Contrato copiado al portapapeles",
+        meter_title: "Medidor Nivel Scoville",
+        nft_badge: "Colección Scoville", nft_title: "10 NFTs por Escala Scoville",
+        nft_subtitle: "Ordenados de menor a mayor picor en unidades Scoville (SHU), del pimiento al Carolina Reaper.",
+        tok_title: "Tokenomics (Oferta Fija)", tok_supply_l: "Supply Total", tok_supply_d: "Sin emisión adicional ni inflación.",
+        tok_liq_l: "Liquidez & NFTs", tok_liq_d: "Pools iniciales y recompensas de colección.",
+        tok_tax_l: "Impuestos", tok_tax_d: "Transferencias limpias sin fricción.",
+        road_title: "Roadmap",
+        road_1: "Lanzamiento de landing, contrato fijo y primeros drops de pimiento a jalapeño.",
+        road_2: "Expansión a serrano, cayena, chiltepín y habanero con dinámicas de comunidad.",
+        road_3: "Cierre de serie con Ghost Pepper y Carolina Reaper más alianzas multi-idioma.",
+        footer_txt: "CHILE ($CHL) · Meme coin basada en el fruto picante."
+      },
+      en: {
+        meta_title: "CHILE ($CHL) — Spicy Fruit Meme Coin",
+        nav_scoville: "Scoville", nav_nfts: "NFTs", nav_tokenomics: "Tokenomics", nav_roadmap: "Roadmap",
+        hero_badge: "Fixed Supply · 1,000,000,000 $CHL",
+        hero_title: '<span class="text-red-500">CHILE</span> Heat Hits the Chain',
+        hero_subtitle: "Meme coin inspired by the chili fruit with fixed supply, zero inflation, and 10 NFTs ranked by Scoville Heat Units.",
+        copy_btn: "Copy contract", copied_toast: "Contract copied to clipboard",
+        meter_title: "Scoville Heat Meter",
+        nft_badge: "Scoville Collection", nft_title: "10 NFTs by Scoville Scale",
+        nft_subtitle: "Ordered from lowest to highest heat in Scoville Heat Units (SHU), from bell pepper to Carolina Reaper.",
+        tok_title: "Tokenomics (Fixed Supply)", tok_supply_l: "Total Supply", tok_supply_d: "No extra minting or inflation.",
+        tok_liq_l: "Liquidity & NFTs", tok_liq_d: "Initial pools and collection rewards.",
+        tok_tax_l: "Taxes", tok_tax_d: "Clean, frictionless transfers.",
+        road_title: "Roadmap",
+        road_1: "Landing launch, fixed contract, and early drops from bell pepper to jalapeño.",
+        road_2: "Expansion into serrano, cayenne, chiltepin, and habanero community drops.",
+        road_3: "Series finale with Ghost Pepper and Carolina Reaper plus multi-language rollout.",
+        footer_txt: "CHILE ($CHL) · Meme coin built around the chili fruit."
+      }
+    };
 
-            // Actualizar estilo de botones activos
-            const buttons = document.querySelectorAll('.scoville-btn');
-            buttons.forEach((btn, i) => {
-                if (i === index) {
-                    btn.className = 'scoville-btn text-xs font-semibold py-2 rounded-lg bg-habanero/25 border border-habanero text-scoville transition-colors';
-                } else {
-                    btn.className = 'scoville-btn text-xs font-semibold py-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 transition-colors';
-                }
-            });
-        }
+    let currentLang = localStorage.getItem("chile_lang") || "es";
 
-        // Copiar contrato al portapapeles (compatible con iframes)
-        function copyContract() {
-            const text = document.getElementById('contract-address').innerText.trim();
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast();
-            } catch (err) {
-                console.error('Error al copiar:', err);
-            }
-            document.body.removeChild(tempInput);
-        }
+    function renderNFTs() {
+      const grid = document.getElementById("nft-grid");
+      grid.innerHTML = NFT_TIERS.map((t) => {
+        const [name, desc] = t[currentLang] || t.es;
+        return `
+          <article class="rounded-2xl border ${t.border} bg-zinc-900/75 p-4 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-amber-400">#${String(t.id).padStart(2, "0")} · ${t.shu}</div>
+              <h3 class="text-lg font-extrabold mt-1">${name}</h3>
+              <p class="text-xs text-zinc-400 mt-1">${desc}</p>
+            </div>
+            <div class="mt-4 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+              <div class="h-full ${t.color}" style="width:${t.pct}%"></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
 
-        function showToast() {
-            const toast = document.getElementById('toast');
-            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-                toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 2500);
-        }
+    function updateMeter() {
+      const idx = Number(document.getElementById("scoville-slider").value);
+      const tier = NFT_TIERS[idx] || NFT_TIERS[0];
+      const [name, desc] = tier[currentLang] || tier.es;
+      document.getElementById("meter-value").textContent = tier.shu;
+      document.getElementById("meter-label").textContent = `${name} — ${desc}`;
+    }
 
-        // Inicializar idioma guardado en localStorage (o español por defecto)
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('chile_lang');
-            setLanguage(savedLang && translations[savedLang] ? savedLang : 'es');
-        });
-    </script>
+    function applyLanguage(lang) {
+      currentLang = translations[lang] ? lang : "es";
+      localStorage.setItem("chile_lang", currentLang);
+      document.documentElement.lang = currentLang;
+
+      const dict = translations[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-html");
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+
+      const esBtn = document.getElementById("lang-es");
+      const enBtn = document.getElementById("lang-en");
+      esBtn.className = `px-2.5 py-1 rounded text-xs font-bold ${currentLang === "es" ? "bg-red-600 text-white" : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"}`;
+      enBtn.className = `px-2.5 py-1 rounded text-xs font-bold ${currentLang === "en" ? "bg-red-600 text-white" : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"}`;
+
+      renderNFTs();
+      updateMeter();
+    }
+
+    document.getElementById("lang-es").addEventListener("click", () => applyLanguage("es"));
+    document.getElementById("lang-en").addEventListener("click", () => applyLanguage("en"));
+    document.getElementById("scoville-slider").addEventListener("input", updateMeter);
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const addr = document.getElementById("contract-addr").textContent.trim();
+      try { await navigator.clipboard.writeText(addr); } catch (_) {}
+      const toast = document.getElementById("toast");
+      toast.textContent = translations[currentLang].copied_toast;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2200);
+    });
+
+    applyLanguage(currentLang);
+  </script>
 </body>
 </html>
